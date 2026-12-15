@@ -26,3 +26,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
+The upstream test stylesheet is reproduced in `tests/fixtures/upstream.css` under this notice. The original JavaScript code runs separately for development comparisons. Framework inputs are installed locally from npm and are not shipped.
+
+## Rust crates
+
+[Dependency notices](DEPENDENCIES.txt) include original license texts and source download URLs for the locked dependencies. This includes the unmodified MPL 2.0 components cssparser, cssparser-macros and dtoa-short. The StyleScope source is licensed separately under MIT.

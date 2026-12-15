@@ -1,0 +1,67 @@
+name: Release
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Require green CI on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" --event push --limit 1 --json conclusion --jq '.[0].conclusion')" = success
+    permissions:
+      contents: read
+      actions: read
+  binaries:
+    needs: check
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            platform: linux-x86_64
+          - os: windows-latest
+            platform: windows-x86_64
+          - os: macos-15
+            platform: macos-arm64
+          - os: macos-15-intel
+            platform: macos-x86_64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup update stable
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - shell: bash
+        run: |
+          mkdir out
+          cp LICENSE THIRD_PARTY_NOTICES.md DEPENDENCIES.txt README.md out/
+          cp target/release/stylescope${{ runner.os == 'Windows' && '.exe' || '' }} out/
+          tar -czf stylescope-${{ matrix.platform }}.tar.gz -C out .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: stylescope-${{ matrix.platform }}
+          path: stylescope-*.tar.gz
+          if-no-files-found: error
+  publish:
+    needs: binaries
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: bundles
+          merge-multiple: true
+      - name: Publish checked archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(python3 -c 'import tomllib;print(tomllib.load(open("Cargo.toml","rb"))["package"]["version"])')"
+          (cd bundles && sha256sum *.tar.gz > SHA256SUMS)
+          flags=()
+          if [[ "$tag" == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "$tag" bundles/* --target "$GITHUB_SHA" --title "StyleScope $tag" --notes-file CHANGELOG.md "${flags[@]}"

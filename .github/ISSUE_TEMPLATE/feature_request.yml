@@ -1,0 +1,13 @@
+name: Feature request
+description: Propose a metric or workflow
+body:
+  - type: textarea
+    id: use
+    attributes:
+      label: What decision would this help you make?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example input and desired result

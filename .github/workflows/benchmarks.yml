@@ -1,0 +1,25 @@
+name: Benchmarks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: rustup update stable
+      - run: cargo build --release --example measure --locked
+      - run: npm ci --prefix benchmarks --ignore-scripts
+      - run: pip install psutil
+      - run: python benchmarks/run.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: measurements
+          path: benchmarks/results.json

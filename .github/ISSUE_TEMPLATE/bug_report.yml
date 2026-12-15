@@ -1,0 +1,20 @@
+name: Bug report
+description: Report a reproducible analysis or interface issue
+body:
+  - type: textarea
+    id: input
+    attributes:
+      label: Minimal public CSS, command and steps
+      description: Remove private selectors, URLs and identifiers.
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: Expected and actual results
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: StyleScope version, platform and browser

@@ -1,0 +1,48 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup update stable
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: cargo build --locked --release
+      - run: cargo doc --no-deps --locked
+        env:
+          RUSTDOCFLAGS: -D warnings
+  parity:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: rustup update stable
+      - run: cargo build --release --locked
+      - run: npm ci --prefix benchmarks --ignore-scripts
+      - run: node benchmarks/check.cjs
+      - run: python3 scripts/notices.py && git diff --exit-code DEPENDENCIES.txt
+      - run: docker build -t stylescope .
+      - run: echo 'a { color:red }' | docker run -i --rm stylescope
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: rustup update stable
+      - run: bash scripts/linux-web.sh
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: python scripts/browser.py
+        env:
+          BROWSER: chromium

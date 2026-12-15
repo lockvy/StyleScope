@@ -8,7 +8,7 @@ description = "Inspect CSS specificity, design tokens, duplication and performan
 repository = "https://github.com/lockvy/StyleScope"
 keywords = ["css", "cli", "analysis", "specificity", "wasm"]
 categories = ["command-line-utilities", "web-programming", "wasm"]
-include = ["src/**", "Cargo.toml", "Cargo.lock", "LICENSE", "THIRD_PARTY_NOTICES.md", "README.md", "examples/**", "tests/**"]
+include = ["/src/**", "/Cargo.toml", "/Cargo.lock", "/LICENSE", "/DEPENDENCIES.txt", "/THIRD_PARTY_NOTICES.md", "/README.md", "/examples/**", "/tests/**"]
 
 [lib]
 crate-type = ["rlib", "cdylib"]
@@ -35,4 +35,3 @@ strip = "debuginfo"
 
 [lints.rust]
 unsafe_code = "forbid"
-
