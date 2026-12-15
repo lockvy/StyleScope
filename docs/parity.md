@@ -11,7 +11,7 @@ Baseline [cssstats/cssstats at 1bfbf3a](https://github.com/cssstats/cssstats/tre
 - [x] Media totals, unique parameters and nested rule, selector and declaration profiles
 - [x] Fonts including shorthand, colors, backgrounds, images, borders, radii, shadows, spacing, layout and z-indices
 - [x] Keyframe stops count as rules, excluded from selectors
-- [ ] CSS text, file, stdin, URL and historical reports
+- [x] CSS text, file, stdin, URL and historical reports
 - [x] Compare fixtures against upstream JavaScript
 - [ ] PostCSS plugin, transformed custom properties, hosted API and Wayback integration
 

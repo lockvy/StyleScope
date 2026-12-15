@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore the specificity, tokens and maintainability of a stylesheet in your browser."
+    />
+    <title>StyleScope · CSS analyzer</title>
+    <link rel="icon" href="logo.svg" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="stylesheet" href="./stylescope.css" />
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip navigation</a>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="./"
+          ><img src="logo.svg" alt="" width="34" height="34" />StyleScope</a
+        >
+        <nav class="row">
+          <button id="overview" aria-current="page">Analyzer</button
+          ><button id="history">History</button>
+        </nav>
+        <div class="row tools">
+          <a
+            href="https://github.com/lockvy/StyleScope#web-application"
+            class="docs"
+            >Docs <i data-icon="arrow"></i
+          ></a>
+          <a
+            href="https://github.com/lockvy/StyleScope"
+            aria-label="GitHub repository"
+            ><i data-icon="github"></i
+          ></a>
+          <button aria-label="Switch theme" id="theme"></button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <div class="heading row">
+        <div>
+          <div class="row filename">
+            <i data-icon="file"></i><span id="name">stylescope.css</span
+            ><span class="tag" id="demo">Live sample</span>
+          </div>
+          <h1>Stylesheet analysis</h1>
+        </div>
+        <div class="row actions">
+          <button class="btn" id="save">
+            <i data-icon="bookmark"></i>Save
+          </button>
+          <button class="btn" id="export">
+            <i data-icon="download"></i>Export
+          </button>
+          <button class="btn primary" id="new">
+            <i data-icon="plus"></i>New analysis
+          </button>
+        </div>
+      </div>
+      <p id="status" role="status">Loading the WebAssembly engine…</p>
+      <div id="results" hidden>
+        <div id="compare" hidden></div>
+        <section
+          class="metrics panel"
+          aria-label="Summary"
+          id="metrics"
+        ></section>
+        <nav class="tabs row" aria-label="Report sections">
+          <button aria-current="true" data-tab="Overview">Overview</button>
+          <button data-tab="Selectors">Selectors</button>
+          <button data-tab="Properties">Properties</button>
+          <button data-tab="Tokens">Design tokens</button>
+          <button data-tab="Insights">
+            Insights <span id="issues"></span>
+          </button>
+        </nav>
+        <div id="view"></div>
+        <details class="panel" id="source">
+          <summary>View source CSS</summary>
+          <pre></pre>
+        </details>
+      </div>
+      <footer class="row">
+        <span
+          ><i data-icon="lock"></i> Analyzed locally with Rust &amp;
+          WebAssembly</span
+        ><a href="https://github.com/lockvy/StyleScope/blob/main/DEPENDENCIES.txt">Dependency licenses</a><a href="https://github.com/lockvy/StyleScope/issues"
+          >Give feedback ↗</a
+        >
+      </footer>
+    </main>
+    <dialog id="input">
+      <div class="row between">
+        <h2>New analysis</h2>
+        <button aria-label="Close" data-close>×</button>
+      </div>
+      <nav class="tabs row" aria-label="Input type">
+        <button data-mode="paste" aria-current="true">Paste CSS</button
+        ><button data-mode="upload">Upload</button
+        ><button data-mode="url">Website URL</button>
+      </nav>
+      <form id="entry">
+        <textarea
+          id="paste"
+          aria-label="CSS code"
+          placeholder=".example { color: #34d399; }"
+          spellcheck="false"
+        ></textarea>
+        <label id="upload" hidden
+          >Drop a CSS file here or browse<input
+            type="file"
+            accept=".css,text/css"
+        /></label>
+        <div id="url" hidden>
+          <label
+            >Public HTTPS page or CSS file<input
+              type="url"
+              placeholder="https://example.org/site.css"
+          /></label>
+          <p>
+            Uses browser CORS. No credentials or redirects. Reads static styles
+            and up to 10 linked stylesheets. If access is blocked, upload CSS
+            instead.
+          </p>
+        </div>
+        <p id="problem" role="alert"></p>
+        <div class="row between">
+          <small>Maximum 4 MiB</small
+          ><button class="btn primary" type="submit">Analyze CSS</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="menu">
+      <div class="row between">
+        <h2></h2>
+        <button data-close aria-label="Close">×</button>
+      </div>
+      <div id="options"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
