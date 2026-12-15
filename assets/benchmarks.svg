@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="490" viewBox="0 0 960 490">
+<rect width="960" height="490" rx="14" fill="#14181e"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#eff6fa" font-size="19">
+<text x="38" y="48" font-size="25" font-weight="600">Analysis speedup vs. CSS Stats 4.0.5</text>
+<text x="38" y="80" fill="#9ca7b6" font-size="16">JavaScript time ÷ Rust time  ·  fresh processes  ·  higher is faster</text>
+<text x="38" y="125">fixture</text><rect x="220" y="108" width="583.0" height="18" rx="3" fill="#63e6b4"/><text x="823.0" y="125">21.59×</text>
+<text x="38" y="171">10 KB</text><rect x="220" y="154" width="592.0" height="18" rx="3" fill="#63e6b4"/><text x="832.0" y="171">21.93×</text>
+<text x="38" y="217">100 KB</text><rect x="220" y="200" width="303.1" height="18" rx="3" fill="#63e6b4"/><text x="543.1" y="217">11.23×</text>
+<text x="38" y="263">1 MB</text><rect x="220" y="246" width="225.4" height="18" rx="3" fill="#63e6b4"/><text x="465.4" y="263">8.35×</text>
+<text x="38" y="309">10 MB</text><rect x="220" y="292" width="187.5" height="18" rx="3" fill="#63e6b4"/><text x="427.5" y="309">6.94×</text>
+<text x="38" y="355">100 MB</text><rect x="220" y="338" width="168.0" height="18" rx="3" fill="#63e6b4"/><text x="408.0" y="355">6.22×</text>
+<text x="38" y="401">Pure 3.0.0</text><rect x="220" y="384" width="470.2" height="18" rx="3" fill="#63e6b4"/><text x="710.2" y="401">17.41×</text>
+<text x="38" y="447">Bootstrap 5.3.8</text><rect x="220" y="430" width="211.6" height="18" rx="3" fill="#63e6b4"/><text x="451.6" y="447">7.84×</text>
+</g></svg>

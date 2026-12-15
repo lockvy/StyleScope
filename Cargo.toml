@@ -10,9 +10,6 @@ keywords = ["css", "cli", "analysis", "specificity", "wasm"]
 categories = ["command-line-utilities", "web-programming", "wasm"]
 include = ["/src/**", "/Cargo.toml", "/Cargo.lock", "/LICENSE", "/DEPENDENCIES.txt", "/THIRD_PARTY_NOTICES.md", "/README.md", "/examples/**", "/tests/**"]
 
-[lib]
-crate-type = ["rlib", "cdylib"]
-
 [dependencies]
 cssparser = "0.38"
 flate2 = "1.1"

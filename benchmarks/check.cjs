@@ -18,3 +18,15 @@ for (const file of ['tests/fixtures/upstream.css','benchmarks/node_modules/boots
   }
   console.log('PASS',file);
 }
+
+const postcss = require('postcss');
+const customProperties = require('postcss-custom-properties');
+const adapter = require('../examples/postcss.cjs');
+const source = ':root { --ink: teal } a { color: var(--ink) }';
+for (const transform of [false,true]) {
+  const plugins = transform ? [customProperties({preserve:false})] : [];
+  const result = postcss([...plugins,adapter({binary:exe})]).process(source,{from:undefined}).sync();
+  const report = result.messages.find(m=>m.type==='stylescope').stats;
+  assert.equal(report.stats.properties.color[transform?'teal':'var(--ink)'],1);
+}
+console.log('PASS PostCSS authored and transformed values');

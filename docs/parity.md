@@ -13,7 +13,8 @@ Baseline [cssstats/cssstats at 1bfbf3a](https://github.com/cssstats/cssstats/tre
 - [x] Keyframe stops count as rules, excluded from selectors
 - [x] CSS text, file, stdin, URL and historical reports
 - [x] Compare fixtures against upstream JavaScript
-- [ ] PostCSS plugin, transformed custom properties, hosted API and Wayback integration
+- [x] PostCSS 8 adapter and opt-in external preprocessing for transformed custom properties
+- [ ] Hosted API and Wayback integration
 
 ## Design notes
 

@@ -24,7 +24,7 @@ with sync_playwright() as api:
             page.screenshot(path="assets/"+name+".png",full_page=True)
     def click(sel): page.locator(sel).first.click()
     def tab(name): click('[data-tab="'+name+'"]')
-    page.goto("http://127.0.0.1:"+str(server.server_port))
+    page.goto(os.environ.get("LIVE_DEMO","http://127.0.0.1:"+str(server.server_port)))
     page.wait_for_selector(".bars button")
     assert page.locator(".metric").count()==5
     shot("dashboard")
