@@ -1,7 +1,7 @@
 # Release checklist
 
 - [x] Research and define [parity](docs/parity.md)
-- [ ] Rust engine and regression coverage
+- [x] Rust engine and regression coverage
 - [ ] CLI, project cache, budgets and exports
 - [ ] WebAssembly dashboard, URL input and saved comparisons
 - [ ] Measure JavaScript baseline, publish raw data

@@ -3,14 +3,14 @@
 Baseline [cssstats/cssstats at 1bfbf3a](https://github.com/cssstats/cssstats/tree/1bfbf3ae54ff8086cb068eecb5ce958a9509b1c5/packages/cssstats), npm 4.0.5. Checkboxes track capability, not identical JSON or identical results on every input.
 
 - [x] Inspect engine, helpers, fixtures, CLI, API, Gatsby components, docs, license
-- [ ] Raw UTF-8 and gzip sizes with human units
-- [ ] Rule count, direct size graph, maximum, mean and selector ranking
-- [ ] Selector count, values, repeated, type, ID, class, pseudo-class and pseudo-element incidence
-- [ ] Specificity values, graph in source order, sorted graph, max and mean
-- [ ] Property and value frequencies, unique pairs and ratio, important, prefixes and spacing resets
-- [ ] Media totals, unique parameters and nested rule, selector and declaration profiles
-- [ ] Fonts including shorthand, colors, backgrounds, images, borders, radii, shadows, spacing, layout and z-indices
-- [ ] Keyframe stops count as rules, excluded from selectors
+- [x] Raw UTF-8 and gzip sizes with human units
+- [x] Rule count, direct size graph, maximum, mean and selector ranking
+- [x] Selector count, values, repeated, type, ID, class, pseudo-class and pseudo-element incidence
+- [x] Specificity values, graph in source order, sorted graph, max and mean
+- [x] Property and value frequencies, unique pairs and ratio, important, prefixes and spacing resets
+- [x] Media totals, unique parameters and nested rule, selector and declaration profiles
+- [x] Fonts including shorthand, colors, backgrounds, images, borders, radii, shadows, spacing, layout and z-indices
+- [x] Keyframe stops count as rules, excluded from selectors
 - [ ] CSS text, file, stdin, URL and historical reports
 - [ ] Compare fixtures against upstream JavaScript
 - [ ] PostCSS plugin, transformed custom properties, hosted API and Wayback integration

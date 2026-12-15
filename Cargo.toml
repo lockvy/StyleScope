@@ -1,0 +1,38 @@
+[package]
+name = "stylescope"
+version = "0.1.0-alpha.1"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+description = "Inspect CSS specificity, design tokens, duplication and performance budgets"
+repository = "https://github.com/lockvy/StyleScope"
+keywords = ["css", "cli", "analysis", "specificity", "wasm"]
+categories = ["command-line-utilities", "web-programming", "wasm"]
+include = ["src/**", "Cargo.toml", "Cargo.lock", "LICENSE", "THIRD_PARTY_NOTICES.md", "README.md", "examples/**", "tests/**"]
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+cssparser = "0.38"
+flate2 = "1.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+blake3 = "1"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+clap = { version = "4.6", features = ["derive"] }
+rayon = "1.11"
+walkdir = "2"
+
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "=0.2.130"
+
+[profile.release]
+lto = "thin"
+strip = "debuginfo"
+
+[lints.rust]
+unsafe_code = "forbid"
+
