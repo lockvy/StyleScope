@@ -7,6 +7,6 @@
 - [x] Measure JavaScript baseline, publish raw data
 - [x] Brand, documentation, workflows and local release checks
 - [x] Public main branch, clean install and Pages deployment
-- [x] Windows and Linux optimized builds
+- [x] Windows and Linux optimized builds, public prerelease and verified checksums
 - [ ] Native macOS execution and downloadable builds for all platforms
 - [ ] Stable release after parity gaps and cross-platform verification

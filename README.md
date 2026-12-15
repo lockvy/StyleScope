@@ -10,9 +10,13 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/lockvy/StyleScope/releases"><img src="https://img.shields.io/github/v/release/lockvy/StyleScope?include_prereleases&amp;sort=semver" alt="Latest release including prereleases"></a>
+  <a href="https://github.com/lockvy/StyleScope/releases"><img src="https://img.shields.io/github/downloads/lockvy/StyleScope/total?label=downloads" alt="GitHub asset downloads"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/lockvy/StyleScope" alt="License"></a>
   <a href="https://github.com/lockvy/StyleScope/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/lockvy/StyleScope/deploy.yml?branch=main&amp;label=web" alt="Web deployment"></a>
+  <a href="https://github.com/lockvy/StyleScope/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2Flockvy%2FStyleScope%2Factions%2Fworkflows%2Fci.yml%2Fruns%3Fbranch%3Dmain&amp;query=%24.workflow_runs%5B0%5D.status&amp;label=tests" alt="Latest test workflow state"></a>
   <a href="Cargo.toml"><img src="https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Flockvy%2FStyleScope%2Fmain%2FCargo.toml&amp;query=%24.package%5B%27rust-version%27%5D&amp;label=rust" alt="Declared Rust version"></a>
+  <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Flockvy%2FStyleScope%2Fmain%2F.github%2Fworkflows%2Fci.yml&amp;query=%24.jobs.test.strategy.matrix.os%5B%2A%5D&amp;label=platform%20checks" alt="Configured platform checks"></a>
   <a href="https://github.com/lockvy/StyleScope"><img src="https://img.shields.io/github/stars/lockvy/StyleScope?style=flat" alt="Stars"></a>
   <a href="https://github.com/lockvy/StyleScope/forks"><img src="https://img.shields.io/github/forks/lockvy/StyleScope?style=flat" alt="Forks"></a>
   <a href="https://github.com/lockvy/StyleScope/commits/main"><img src="https://img.shields.io/github/last-commit/lockvy/StyleScope" alt="Last commit"></a>
@@ -148,6 +152,8 @@ stylescope --version
 For a source checkout, `cargo build --release --locked` produces `target/release/stylescope` on Unix and `target\release\stylescope.exe` on Windows. To install from that checkout use `cargo install --path . --locked`. No crates.io or Homebrew package is required.
 
 ### Preview binaries
+
+**[v0.1.0-alpha.1](https://github.com/lockvy/StyleScope/releases/tag/v0.1.0-alpha.1)** · [Windows x86-64](https://github.com/lockvy/StyleScope/releases/download/v0.1.0-alpha.1/stylescope-windows-x86_64.tar.gz) · [Linux x86-64](https://github.com/lockvy/StyleScope/releases/download/v0.1.0-alpha.1/stylescope-linux-x86_64.tar.gz) · [SHA256SUMS](https://github.com/lockvy/StyleScope/releases/download/v0.1.0-alpha.1/SHA256SUMS)
 
 [Releases](https://github.com/lockvy/StyleScope/releases) lists available archives. Choose the matching platform, verify the SHA-256 digest, and extract into an empty directory. The preview targets x86-64 Windows and Linux. For macOS, use the source build until native checks pass.
 
