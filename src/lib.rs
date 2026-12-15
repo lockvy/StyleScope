@@ -237,12 +237,29 @@ pub fn analyze(css: &str) -> Report {
         bytes: css.len(),
         ..Default::default()
     };
-    let mut gzip = GzEncoder::new(Vec::new(), Compression::default());
-    gzip.write_all(css.as_bytes()).expect("in-memory gzip");
-    report.gzip = gzip.finish().expect("finish in-memory gzip").len();
+    #[cfg(not(target_arch = "wasm32"))]
+    if css.len() >= 512 * 1024
+        && rayon::current_thread_index().is_none()
+        && std::thread::available_parallelism().is_ok_and(|n| n.get() > 1)
+    {
+        std::thread::scope(|scope| {
+            let gzip = scope.spawn(|| compressed(css));
+            scan::stylesheet(css, &mut report);
+            report.summary = report.stats.summarize();
+            report.gzip = gzip.join().expect("gzip worker");
+        });
+        return report;
+    }
+    report.gzip = compressed(css);
     scan::stylesheet(css, &mut report);
     report.summary = report.stats.summarize();
     report
+}
+
+fn compressed(css: &str) -> usize {
+    let mut gzip = GzEncoder::new(Vec::new(), Compression::default());
+    gzip.write_all(css.as_bytes()).expect("in-memory gzip");
+    gzip.finish().expect("finish in-memory gzip").len()
 }
 
 #[cfg(target_arch = "wasm32")]
