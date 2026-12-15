@@ -34,6 +34,7 @@ jobs:
       - run: cargo build --release --locked
       - run: npm ci --prefix benchmarks --ignore-scripts
       - run: node benchmarks/check.cjs
+      - run: python3 scripts/links.py
       - run: python3 scripts/notices.py && git diff --exit-code DEPENDENCIES.txt
       - run: docker build -t stylescope .
       - run: echo 'a { color:red }' | docker run -i --rm stylescope
